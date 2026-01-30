@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mua sách | Phúc Phạm</title>
+
+  <style id="utm-avo-linked">
+    @font-face {
+      font-family: 'UTM Avo';
+      font-style: normal;
+      font-weight: 400;
+      src: url('fonts/utm-avo/UTM-Avo.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'UTM Avo';
+      font-style: normal;
+      font-weight: 700;
+      src: url('fonts/utm-avo/UTM-Avo-Bold.ttf') format('truetype');
+      font-display: swap;
+    }
+    html, body {
+      font-family: 'UTM Avo', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+  </style>
+
+  <style id="bg-beige">html, body { background: #F2EBE2 !important; }</style>
+
+  <style>
+    *{ box-sizing:border-box; }
+    body{ margin:0; color:#111; }
+    a{ color:inherit; }
+    .wrap{ max-width: 1100px; margin: 0 auto; padding: 36px 20px 60px; }
+    .kicker{ font-size: 10px; letter-spacing: .34em; text-transform: uppercase; opacity: .7; }
+    h1{ margin: 10px 0 0; font-size: 42px; letter-spacing: .06em; text-transform: uppercase; }
+    .sub{ margin-top: 14px; max-width: 740px; line-height: 1.7; opacity: .85; }
+    .grid{ display:grid; grid-template-columns: 1fr; gap: 18px; margin-top: 26px; }
+    @media(min-width: 900px){ .grid{ grid-template-columns: 1.15fr .85fr; gap: 22px; } }
+
+    .card{ background: rgba(255,255,255,0.55); border: 1px solid rgba(0,0,0,0.08); padding: 18px; }
+    .card h2{ margin:0; font-size: 16px; letter-spacing: .22em; text-transform: uppercase; }
+    .row{ display:flex; gap: 10px; flex-wrap: wrap; }
+    .pill{ padding: 10px 12px; border: 1px solid rgba(0,0,0,0.12); background:#fff; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; cursor:pointer; user-select:none; }
+    .pill.active{ background:#000; color:#fff; border-color:#000; }
+    .divider{ height:1px; background: rgba(0,0,0,0.10); margin: 14px 0; }
+
+    .field{ display:flex; flex-direction:column; gap:8px; margin-top: 12px; }
+    .field label{ font-size: 10px; letter-spacing: .28em; text-transform: uppercase; opacity:.75; }
+    .field input, .field textarea{
+      height: 44px; padding: 0 12px; border-radius: 0;
+      border: 1px solid rgba(0,0,0,0.18);
+      background: rgba(255,255,255,0.95);
+      outline:none;
+      font-size: 14px;
+    }
+    .field textarea{ height: 90px; padding: 10px 12px; resize: vertical; }
+
+    .paybox{ margin-top: 14px; }
+    .hidden{ display:none !important; }
+
+    .priceBox{ display:flex; align-items:center; justify-content:space-between; gap: 12px; }
+    .price{ font-size: 28px; font-weight: 700; letter-spacing:.06em; }
+    .buyNote{ font-size: 12px; opacity:.78; line-height:1.6; }
+
+    .btn{ display:inline-flex; align-items:center; justify-content:center; height: 46px;
+      padding: 0 16px; border-radius:0; border:0; cursor:pointer;
+      font-size: 11px; font-weight: 700; letter-spacing:.32em; text-transform: uppercase;
+    }
+    .btn.primary{ background:#000; color:#fff; }
+    .btn.primary:hover{ background:#222; }
+    .btn.ghost{ background:transparent; border: 1px solid rgba(0,0,0,0.22); color:#000; }
+    .btn.ghost:hover{ background: rgba(0,0,0,0.06); }
+
+    .qrWrap{ display:flex; gap: 16px; align-items:flex-start; flex-wrap: wrap; margin-top: 14px; }
+    .qrBox{ width: 220px; height: 220px; background:#fff; border: 1px solid rgba(0,0,0,0.18); display:flex; align-items:center; justify-content:center; }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .kv{ display:grid; grid-template-columns: 140px 1fr; gap: 8px 12px; margin-top: 12px; font-size: 14px; }
+    .kv .k{ opacity:.7; letter-spacing:.12em; text-transform: uppercase; font-size: 11px; }
+    .copyBtn{ height: 36px; padding: 0 10px; font-size: 10px; letter-spacing:.26em; text-transform: uppercase; border:1px solid rgba(0,0,0,0.22); background:#fff; cursor:pointer; }
+    .copyBtn:hover{ background:#f3f3f3; }
+
+    footer{ background:#000; color: rgba(255,255,255,0.5); text-align:center; padding: 18px 10px; margin-top: 40px; }
+    footer p{ margin:0; font-size: 9px; letter-spacing:.4em; text-transform: uppercase; font-weight:700; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="checkout">
+    <div class="kicker">Trang mua hàng</div>
+    <h1>Mua sách</h1>
+    <p class="sub">
+      Chọn phương thức thanh toán phù hợp. Sau khi thanh toán, bạn sẽ nhận hướng dẫn nhận sách qua email/điện thoại bạn điền bên dưới.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Phương thức thanh toán</h2>
+        <div class="divider"></div>
+
+        <div class="row" role="tablist" aria-label="Payment methods">
+          <div class="pill active" data-tab="card" role="tab" aria-selected="true">Thẻ nội địa</div>
+          <div class="pill" data-tab="qr" role="tab" aria-selected="false">Chuyển khoản QR</div>
+          <div class="pill" data-tab="bank" role="tab" aria-selected="false">Chuyển khoản nội địa</div>
+        </div>
+
+        <div class="paybox" id="tab-card">
+          <div class="divider"></div>
+          <p class="buyNote">
+            * Đây là giao diện demo để mình triển khai logic sau. Hiện tại nút “Xác nhận” sẽ hiển thị mã đơn hàng và hướng dẫn.
+          </p>
+
+          <div class="field">
+            <label>Họ và tên</label>
+            <input type="text" placeholder="Ví dụ: Phúc Phạm" />
+          </div>
+          <div class="field">
+            <label>Số điện thoại</label>
+            <input type="tel" placeholder="0931 037 039" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="phucpham@gmail.com" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div class="field" style="flex:1; min-width: 240px;">
+              <label>Số thẻ nội địa</label>
+              <input type="text" inputmode="numeric" placeholder="xxxx xxxx xxxx xxxx" />
+            </div>
+            <div class="field" style="width: 160px;">
+              <label>Hạn thẻ</label>
+              <input type="text" placeholder="MM/YY" />
+            </div>
+            <div class="field" style="width: 140px;">
+              <label>CVV</label>
+              <input type="password" placeholder="***" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <button class="btn primary" id="btnConfirmCard">Xác nhận</button>
+          <button class="btn ghost" id="btnResetCard" style="margin-left:10px;">Làm lại</button>
+        </div>
+
+        <div class="paybox hidden" id="tab-qr">
+          <div class="divider"></div>
+          <p class="buyNote">
+            Quét QR để chuyển khoản. Nội dung chuyển khoản: <b class="mono" id="orderCodeQR"></b>
+          </p>
+
+          <div class="qrWrap">
+            <div class="qrBox" aria-label="QR placeholder">
+              <svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR">
+                <rect x="0" y="0" width="180" height="180" fill="#fff"/>
+                <rect x="12" y="12" width="52" height="52" fill="#000"/>
+                <rect x="20" y="20" width="36" height="36" fill="#fff"/>
+                <rect x="28" y="28" width="20" height="20" fill="#000"/>
+                <rect x="116" y="12" width="52" height="52" fill="#000"/>
+                <rect x="124" y="20" width="36" height="36" fill="#fff"/>
+                <rect x="132" y="28" width="20" height="20" fill="#000"/>
+                <rect x="12" y="116" width="52" height="52" fill="#000"/>
+                <rect x="20" y="124" width="36" height="36" fill="#fff"/>
+                <rect x="28" y="132" width="20" height="20" fill="#000"/>
+                <g fill="#000">
+                  <rect x="78" y="18" width="10" height="10"/>
+                  <rect x="92" y="18" width="10" height="10"/>
+                  <rect x="78" y="32" width="10" height="10"/>
+                  <rect x="92" y="46" width="10" height="10"/>
+                  <rect x="78" y="60" width="10" height="10"/>
+                  <rect x="92" y="60" width="10" height="10"/>
+                  <rect x="78" y="74" width="10" height="10"/>
+                  <rect x="92" y="74" width="10" height="10"/>
+                  <rect x="106" y="74" width="10" height="10"/>
+                  <rect x="78" y="92" width="10" height="10"/>
+                  <rect x="92" y="92" width="10" height="10"/>
+                  <rect x="106" y="92" width="10" height="10"/>
+                  <rect x="78" y="106" width="10" height="10"/>
+                  <rect x="92" y="120" width="10" height="10"/>
+                  <rect x="106" y="120" width="10" height="10"/>
+                  <rect x="120" y="120" width="10" height="10"/>
+                  <rect x="78" y="134" width="10" height="10"/>
+                  <rect x="92" y="134" width="10" height="10"/>
+                  <rect x="120" y="148" width="10" height="10"/>
+                  <rect x="134" y="148" width="10" height="10"/>
+                  <rect x="148" y="148" width="10" height="10"/>
+                </g>
+              </svg>
+            </div>
+
+            <div style="flex:1; min-width: 260px;">
+              <div class="kv">
+                <div class="k">Ngân hàng</div><div><b>TPBank</b></div>
+                <div class="k">Chủ tài khoản</div><div><b>PHUC PHAM</b></div>
+                <div class="k">Số tài khoản</div>
+                <div>
+                  <span class="mono" id="bankAccQR">1234567890</span>
+                  <button class="copyBtn" data-copy="#bankAccQR" style="margin-left:10px;">Copy</button>
+                </div>
+                <div class="k">Nội dung</div>
+                <div>
+                  <span class="mono" id="orderCodeTextQR"></span>
+                  <button class="copyBtn" data-copy="#orderCodeTextQR" style="margin-left:10px;">Copy</button>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <p class="buyNote">
+                * Thay QR thật sau: khi bạn có mã QR, mình sẽ đặt ảnh thật vào đây (hoặc link VietQR).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="paybox hidden" id="tab-bank">
+          <div class="divider"></div>
+          <p class="buyNote">
+            Chuyển khoản nội địa theo thông tin dưới đây. Nội dung chuyển khoản: <b class="mono" id="orderCodeBank"></b>
+          </p>
+
+          <div class="kv">
+            <div class="k">Ngân hàng</div><div><b>Vietcombank</b></div>
+            <div class="k">Chủ tài khoản</div><div><b>PHUC PHAM</b></div>
+            <div class="k">Số tài khoản</div>
+            <div>
+              <span class="mono" id="bankAcc">0123456789</span>
+              <button class="copyBtn" data-copy="#bankAcc" style="margin-left:10px;">Copy</button>
+            </div>
+            <div class="k">Nội dung</div>
+            <div>
+              <span class="mono" id="orderCodeTextBank"></span>
+              <button class="copyBtn" data-copy="#orderCodeTextBank" style="margin-left:10px;">Copy</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="buyNote">
+            Sau khi chuyển khoản, bạn có thể nhắn mình qua Zalo/Facebook (ở trang Liên hệ) kèm ảnh xác nhận để nhận sách nhanh hơn.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Thông tin đơn hàng</h2>
+        <div class="divider"></div>
+
+        <div class="priceBox">
+          <div>
+            <div class="kicker">Sách / Ebook</div>
+            <div style="margin-top:8px; font-size:18px; font-weight:700; letter-spacing:.06em;">
+              Ebook Freelancer Mentor
+            </div>
+          </div>
+          <div class="price" id="priceValue">199.000đ</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="kv">
+          <div class="k">Mã đơn</div><div><b class="mono" id="orderCode"></b></div>
+          <div class="k">Ngày</div><div>2026-01-30</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <label>Ghi chú</label>
+          <textarea placeholder="Ví dụ: Mình muốn nhận hướng dẫn nhận sách qua Zalo…"></textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btn primary" id="btnDone">Tôi đã thanh toán</button>
+        <div style="margin-top:12px;" class="buyNote" id="doneMsg"></div>
+
+        <div class="divider"></div>
+
+        <a class="btn ghost" href="ebook.html" style="text-decoration:none; width:100%; justify-content:center;">
+          Quay lại trang sách
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Copyright @ 2026 Phuc Pham / Freelancer Mentor</p>
+  </footer>
+
+  <script>
+    function makeCode(){
+      const n = Math.floor(100000 + Math.random()*900000);
+      return "PP" + n;
+    }
+    const code = makeCode();
+    document.getElementById("orderCode").textContent = code;
+    document.getElementById("orderCodeQR").textContent = code;
+    document.getElementById("orderCodeBank").textContent = code;
+    document.getElementById("orderCodeTextQR").textContent = code;
+    document.getElementById("orderCodeTextBank").textContent = code;
+
+    const pills = Array.from(document.querySelectorAll(".pill"));
+    const tabs = {
+      card: document.getElementById("tab-card"),
+      qr: document.getElementById("tab-qr"),
+      bank: document.getElementById("tab-bank"),
+    };
+    function setTab(name){
+      pills.forEach(p=>p.classList.toggle("active", p.dataset.tab===name));
+      Object.keys(tabs).forEach(k=>tabs[k].classList.toggle("hidden", k!==name));
+    }
+    pills.forEach(p=>p.addEventListener("click", ()=>setTab(p.dataset.tab)));
+
+    document.addEventListener("click", async (e)=>{
+      const btn = e.target.closest(".copyBtn");
+      if(!btn) return;
+      const sel = btn.getAttribute("data-copy");
+      const el = document.querySelector(sel);
+      if(!el) return;
+      const text = (el.textContent || "").trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Đã copy";
+        setTimeout(()=>btn.textContent="Copy", 900);
+      } catch(err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        btn.textContent = "Đã copy";
+        setTimeout(()=>btn.textContent="Copy", 900);
+      }
+    });
+
+    document.getElementById("btnConfirmCard").addEventListener("click", ()=>{
+      alert("Mã đơn: " + code + "\n\n(Đây là demo UI. Bước tiếp theo: tích hợp cổng thanh toán thẻ nội địa.)");
+    });
+    document.getElementById("btnResetCard").addEventListener("click", ()=>{
+      Array.from(document.querySelectorAll("#tab-card input")).forEach(i=>i.value="");
+    });
+    document.getElementById("btnDone").addEventListener("click", ()=>{
+      const msg = document.getElementById("doneMsg");
+      msg.textContent = "Đã ghi nhận! Bạn vui lòng gửi ảnh xác nhận + mã đơn " + code + " (Zalo/Facebook) để nhận sách nhanh nhất.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Về tôi | Phúc Phạm – Kiến trúc sư</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    
+@font-face{
+  font-family:'UTM Avo';
+  src:url('fonts/utm-avo/UTM-Avo.ttf') format('truetype');
+  font-weight:400;
+  font-style:normal;
+}
+@font-face{
+  font-family:'UTM Avo';
+  src:url('fonts/utm-avo/UTM-Avo-Bold.ttf') format('truetype');
+  font-weight:700;
+  font-style:normal;
+}
+body{ font-family:'UTM Avo', sans-serif; }
+
+.text-justify{ text-align:justify; text-justify:inter-word; }
+
+/* tighten paragraph spacing so blocks don't look separated */
+.hero-content p{ margin:0; }
+.hero-content .space-y-3 > * + *{ margin-top:10px !important; }
+.hero-content .space-y-2 > * + *{ margin-top:6px !important; }
+
+.logo-text{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#111;margin-left:10px;}
+@font-face { font-family: 'UTM Avo'; src: url('fonts/utm-avo/UTM-Avo.ttf') format('truetype'); }
+    @font-face { font-family: 'UTM Avo'; src: url('fonts/utm-avo/UTM-Avo-Bold.ttf') format('truetype'); font-weight: bold; }
+
+    :root { --bg:#F0ECEC; --red:#ED1C24; }
+    body { font-family:'UTM Avo', sans-serif; background:#F2EBE2; color:#1a1a1a; scroll-behavior:smooth; overflow-x:hidden; }
+
+    .blueprint-bg{
+      background-image: radial-gradient(circle, #000 1px, transparent 1px);
+      background-size: 50px 50px; opacity:0;
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    }
+
+    .heading-70{
+      font-size: clamp(38px, 5vw, 65px);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .label-sm{ font-size: 11px; font-weight: bold; letter-spacing: 0.6em; text-transform: uppercase; color: #888; }
+
+    .hero-section{ display:flex; min-height:100vh; width:100%; align-items:flex-start; }
+.hero-content{ flex:1.2; padding: 120px 8% 100px 10%; display:flex; flex-direction:column; justify-content:flex-start; }
+.hero-image{ flex:0.8; position:sticky; top:120px; height: calc(100vh - 140px); background:url('images/ve-toi/avt.jpg') center/cover no-repeat; }
+
+
+    .reveal{ opacity:0; transform: translateY(40px); transition: 1.2s cubic-bezier(0.19,1,0.22,1) forwards; }
+    .reveal.visible{ opacity:1; transform: translateY(0); }
+
+    /* block “dàn ý” giống ảnh: phần list canh trái */
+    .about-block{ max-width: 980px; }
+    .about-bullets{ display:inline-block; text-align:left; }
+    .about-bullets li{ margin: 6px 0; }
+  
+/* ===== HEADER (UNIFIED) ===== */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:32px 40px;
+  background:#F2EBE2;
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+@media (min-width:768px){ .site-header{ padding-left:80px; padding-right:80px; } }
+
+.site-logo{display:flex; align-items:center; gap:12px; text-decoration:none}
+.logo-wrap{
+  width:56px; height:56px;
+  border:2px solid #000;
+  border-radius:9999px;
+  overflow:hidden;
+  background:#fff;
+}
+.logo-wrap img{width:100%; height:100%; object-fit:cover; display:block}
+
+.site-nav{display:none; align-items:center; gap:48px; margin-left:auto}
+@media (min-width:768px){ .site-nav{display:flex;} }
+
+.site-nav .nav-item{
+  font-size:11px; font-weight:800; letter-spacing:.25em;
+  text-transform:uppercase; color:#111; text-decoration:none;
+  padding-bottom:10px;
+  border-bottom:2px solid transparent;
+  transition:opacity .2s ease, border-color .2s ease;
+}
+.site-nav .nav-item:hover{opacity:.7}
+.site-nav .nav-item.active{border-bottom-color:#111}
+
+.site-nav .nav-cta{
+  margin-left:18px;
+  border:2px solid #000;
+  padding:10px 18px;
+  font-size:11px; font-weight:800; letter-spacing:.25em;
+  text-transform:uppercase; color:#111; text-decoration:none;
+  transition:background .2s ease,color .2s ease,opacity .2s ease;
+}
+.site-nav .nav-cta:hover{background:#000;color:#fff;opacity:1}
+
+.site-menu{
+  display:inline-flex;
+  align-items:center; justify-content:center;
+  font-size:24px; line-height:1;
+  background:transparent; border:none; cursor:pointer;
+}
+@media (min-width:768px){ .site-menu{display:none;} }
+
+
+/* --- header styles synced from trang chủ.html --- */
+/* Cards section: beige background overall */
+/* White panel behind cards (top portion only) */
+/* Soft horizontal band inside the white panel (like reference) */
+#courses > *{position:relative; z-index:1;}
+
+
+/* --- header css synced from trang chủ.html (fonts/sizing) --- */
+
+        .site-header{
+            position:sticky !important; top:0 !important; z-index:999 !important;
+            display:flex !important; align-items:center !important; justify-content:space-between !important;
+            padding:24px 40px !important;
+            background:rgba(242, 235, 226, .95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom:1px solid rgba(0,0,0,.06) !important;
+        }
+        @media (min-width:768px){ .site-header{ padding-left:80px !important; padding-right:80px !important; } }
+
+        .site-logo{display:flex !important; align-items:center !important; text-decoration:none !important;}
+        .logo-wrap{
+            width:56px !important; height:56px !important;
+            border:2px solid #000 !important;
+            border-radius:9999px !important;
+            overflow:hidden !important; background:#fff !important;
+        }
+        .logo-wrap img{width:100% !important; height:100% !important; object-fit:cover !important; display:block !important;}
+        .logo-text { font-weight: 800; font-size: 18px; margin-left: 15px; letter-spacing: 0.1em; color: #000; }
+
+        .site-nav{
+            display:none !important;
+            align-items:center !important;
+            gap:32px !important;
+            margin-left:auto !important;
+        }
+        @media (min-width:768px){ .site-nav{display:flex !important;} }
+
+        .site-nav .nav-item{
+            font-size:11px !important; font-weight:800 !important; letter-spacing:.2em !important;
+            text-transform:uppercase !important; color:#111 !important; text-decoration:none !important;
+            padding-bottom:10px !important;
+            border-bottom:2px solid transparent !important;
+            transition:opacity .2s ease, border-color .2s ease !important;
+        }
+        .site-nav .nav-item:hover{opacity:.7 !important;}
+        .site-nav .nav-item.active{border-bottom-color:#111 !important;}
+
+        .site-nav .nav-cta{
+            margin-left:10px !important;
+            border:2px solid #000 !important;
+            padding:10px 18px !important;
+            font-size:11px !important; font-weight:800 !important; letter-spacing:.2em !important;
+            text-transform:uppercase !important; color:#111 !important; text-decoration:none !important;
+            transition:background .2s ease,color .2s ease,opacity .2s ease !important;
+        }
+        .site-nav .nav-cta:hover{background:#000 !important; color:#fff !important; opacity:1 !important;}
+
+        .site-menu{
+            display:inline-flex !important;
+            align-items:center !important; justify-content:center !important;
+            font-size:24px !important; line-height:1 !important;
+            background:transparent !important; border:none !important; cursor:pointer !important;
+            margin-left:16px !important;
+        }
+        @media (min-width:768px){ .site-menu{display:none !important;} }
+    
+
+/* --- fix spacing to match trang chủ header exactly --- */
+.site-logo{ gap:0 !important; }
+.logo-text{ margin-left:15px !important; }
+
+
+/* center the "Để ..." block */
+.hero-content .pt-4.text-lg.font-bold.leading-loose{
+  margin-left:auto;
+  margin-right:auto;
+  width:100%;
+  max-width:520px;
+  text-align:center;
+}
+
+</style>
+<style id="no-hero-image-fill">
+  /* when hero image removed, keep hero content nicely centered */
+  .hero-section{ display:block !important; }
+  .hero-content{ width:100% !important; max-width: 980px; margin-left:auto !important; margin-right:auto !important; }
+</style>
+</head>
+<body>
+<div class="blueprint-bg"></div>
+<header class="site-header">
+<a aria-label="Trang chủ" class="site-logo" href="index.html">
+<div class="logo-wrap">
+<img alt="Logo" src="images/ve-toi/logo.jpg"/>
+</div>
+<span class="logo-text uppercase">PHÚC PHẠM</span>
+</a>
+<nav aria-label="Điều hướng" class="site-nav">
+<a class="nav-item" href="index.html">Trang chủ</a>
+<a class="nav-item" href="ve-toi.html">Về tôi</a>
+<a class="nav-item" href="khoa-hoc.html">Khóa học</a>
+<a class="nav-item" href="ebook.html">Ebook</a>
+<a class="nav-item" href="blog.html">Blog</a>
+<a class="nav-cta" href="lien-he.html">Liên hệ</a>
+</nav>
+<button aria-label="Mở menu" class="site-menu" type="button">☰</button>
+</header>
+<!-- HERO -->
+<section class="hero-section reveal">
+<div class="hero-content">
+<span class="label-sm text-black mb-12 block">PHÚC PHẠM | KIẾN TRÚC • NỘI THẤT • THI CÔNG</span>
+<h1 class="heading-70 text-[#1a1a1a] mb-12">
+        KIẾN TẠO <br/>
+<span class="text-gray-500">KHÔNG GIAN &amp; TRẢI NGHIỆM SỐNG</span>
+</h1>
+<!-- nội dung đúng dàn ý ảnh -->
+<div class="about-block space-y-10">
+<div class="text-left space-y-2">
+<p class="text-xl font-bold">Tôi là Phúc Phạm.</p> <p class="text-lg opacity-80"> Một kiến trúc sư 36 tuổi, đồng thời cũng đang là một ông bố đơn thân bỉm sữa của một cậu nhóc 2 tuổi vô cùng đáng yêu! </p> </div> <!-- 4 dòng này canh trái --> <div class="text-center"> <ul class="about-bullets text-lg font-medium opacity-80 leading-relaxed"> <li>— 13 năm làm nghề thiết kế kiến trúc nội thất và thi công xây dựng</li> <li>— 10 năm làm tự do</li> <li>— 2 năm làm freelancer trên Fiverr và Upwork</li> <li>— Hiện đang làm cho 1 công ty thiết kế tại VN và 1 công ty tại Úc.</li> </ul> </div> <div class="text-left space-y-3"> <p class="text-lg opacity-80 leading-loose text-justify"> Với từng ấy thời gian bôn ba khắp các nền tảng làm việc online và offline, tôi đã tích lũy những kiến thức, kỹ năng và cả những kinh nghiệm xương máu cho riêng mình; </p> <p class="text-lg opacity-80 leading-loose text-justify"> và hôm nay tôi muốn chia sẻ lại để giúp các bạn trẻ có được hành trang vững vàng khi quyết định bước vào con đường làm thiết kế tự do: </p> <div class="pt-4 text-lg font-bold leading-loose text-center"> <div>Để kiếm được nhiều tiền hơn</div> <div>Để hạn chế được những sai lầm</div> <div>Để tiết kiệm rất nhiều thời gian mò mẫm tìm hướng đi.</div> </div> <p class="text-lg opacity-80 leading-loose pt-6 text-justify"> Tôi ở đây và chờ đợi những người thật sự muốn học, nghiêm túc với con đường làm tự do. Khi bạn tìm thấy tôi ở đây, có nghĩa là bạn đang thật sự tìm kiếm phương hướng cho mình, vậy thì chúng ta đã có một chút duyên khởi đầu để có cơ hội đồng hành cùng nhau. </p>
+</div>
+</div>
+</div>
+</section>
+<!-- NOTE: các section cũ về “content strategist / viết lách” đã bỏ hẳn để đúng nghề kiến trúc -->
+<section class="w-full h-[55vh] relative bg-fixed bg-center bg-cover overflow-hidden border-t-8 border-[#ED1C24]" id="contact" style="background-image:url('images/ve-toi/banner.jpg');">
+<div class="absolute inset-0 bg-black/80 flex flex-col justify-center items-center text-white p-10 text-center">
+<span class="label-sm text-[#ED1C24] block mb-10 uppercase font-black"></span>
+<p class="text-2xl md:text-4xl font-bold uppercase tracking-widest mb-4"></p>
+<p class="text-lg opacity-80 max-w-3xl leading-loose">
+        Nhắn cho tôi để trao đổi lộ trình, cách tìm khách, cách chốt deal, và cách vận hành công việc bền vững.
+      </p>
+</div>
+</section>
+<footer class="bg-black py-16 text-center text-white/20 border-t border-white/5">
+<p class="text-[10px] uppercase tracking-[0.4em] font-bold italic">Copyright @ 2026 Phuc Pham / Freelancer Mentor</p>
+</footer>
+<script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+<script>
+(function(){
+  var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var nav = document.querySelectorAll(".site-nav .nav-item");
+  nav.forEach(function(a){ a.classList.remove("active"); });
+
+  function setActiveByHref(href){
+    nav.forEach(function(a){
+      if ((a.getAttribute("href")||"").toLowerCase() === href.toLowerCase()){
+        a.classList.add("active");
+      }
+    });
+  }
+
+  if (file === "blog-detail.html"){ setActiveByHref("blog.html"); return; }
+  if (file === "index.html"){
+    if ((location.hash||"").toLowerCase() === "#projects") setActiveByHref("index.html#projects");
+    else setActiveByHref("index.html");
+    return;
+  }
+  setActiveByHref(file);
+})();
+</script>
+</body>
+</html>

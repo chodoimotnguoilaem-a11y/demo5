@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài viết | Phúc Pham – Brand & Content Strategist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+        /* --- 1. FONT UTM AVO (ROBUST PATHS) --- */
+        @font-face {
+            font-family: 'UTM Avo';
+            font-style: normal;
+            font-weight: 400;
+            src:
+              local('UTM Avo'),
+              local('UTMAvo'),
+              url('./fonts/UTM-Avo.ttf') format('truetype'),
+              url('./fonts/UTM Avo.ttf') format('truetype'),
+              url('../fonts/UTM-Avo.ttf') format('truetype'),
+              url('../fonts/UTM Avo.ttf') format('truetype');
+        }
+        @font-face {
+            font-family: 'UTM Avo';
+            font-style: normal;
+            font-weight: 700;
+            src:
+              local('UTM Avo Bold'),
+              local('UTMAvo Bold'),
+              url('./fonts/UTM-Avo-Bold.ttf') format('truetype'),
+              url('./fonts/UTM AvoBold.ttf') format('truetype'),
+              url('./fonts/UTM AvoBold_Italic.ttf') format('truetype'),
+              url('../fonts/UTM-Avo-Bold.ttf') format('truetype'),
+              url('../fonts/UTM AvoBold.ttf') format('truetype'),
+              url('../fonts/UTM AvoBold_Italic.ttf') format('truetype');
+        }
+    
+/* --- FONT UTM AVO --- */
+    :root { --bg-custom: #F0ECEC; }
+
+    body{
+      font-family:'UTM Avo', sans-serif;
+      background-color: var(--bg-custom);
+      color:#1a1a1a;
+      margin:0;
+      scroll-behavior:smooth;
+    }
+
+    .nav-link{font-size:13px;letter-spacing:2px;font-weight:bold;text-transform:uppercase;transition:.3s}
+
+    /* Ảnh trong bài: không bo góc, giữ vibe sắc nét */
+    .content img{display:block;width:100%;height:auto}
+    .content p{line-height:1.9}
+    .content h2{font-weight:700}
+    .content blockquote{border-left:4px solid #000;padding-left:20px;color:#4b5563;font-style:italic}
+    .toc a{color:#111827}
+    .toc a:hover{color:#6b7280}
+
+    .contact-icon{transition:all .3s ease}
+    .contact-icon:hover{transform:translateY(-5px);opacity:.7}
+  </style>
+  <link rel="stylesheet" href="assets/chatbot.css">
+</head>
+<body>
+
+  <header class="flex items-center px-12 py-10 sticky top-0 bg-[#F0ECEC]/90 backdrop-blur-md z-50">
+    <a href="index.html" class="block"><div class="w-14 h-14 rounded-full overflow-hidden border-2 border-black bg-white">
+            <img src="images/index/logo.jpg" onerror="this.onerror=null;this.src='images/index/hero.jpg';" alt="Phúc Pham Logo" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='images/index/hero.jpg';">
+        </div></a>
+    </a>
+    <nav class="hidden md:flex items-center space-x-10 ml-auto">
+        <a href="index.html" class="text-[13px] font-bold uppercase tracking-widest hover:text-gray-500">Trang chủ</a>
+        <a href="ve-toi.html" class="text-[13px] font-bold uppercase tracking-widest hover:text-gray-500">Về tôi</a>
+        <a href="#" class="text-[13px] font-bold uppercase tracking-widest hover:text-gray-500">Khóa học</a>
+        <a href="blog.html" class="text-[13px] font-bold uppercase tracking-widest hover:text-gray-500">Blog</a>
+        <a href="lien-he.html" class="border-2 border-black px-6 py-2 text-[13px] font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-all">Liên hệ</a>
+    </nav>
+    <div class="md:hidden text-2xl ml-auto">☰</div>
+</header>
+
+  <!-- HERO COVER -->
+  <section class="w-full border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-8">
+      <div class="text-[10px] uppercase tracking-[3px] text-gray-500 font-bold mb-4">
+        <a href="blog.html" class="hover:text-gray-700">Blog</a> <span class="opacity-50">/</span> <span class="text-black">Bài viết</span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+        Tư duy thương hiệu trong ngành kiến trúc hiện đại
+      </h1>
+
+      <div class="flex flex-wrap gap-x-6 gap-y-2 items-center text-[11px] uppercase tracking-[3px] text-gray-500 font-bold">
+        <span>Kiến trúc – nội thất</span>
+        <span class="opacity-30">•</span>
+        <span>26 Tháng 1, 2026</span>
+        <span class="opacity-30">•</span>
+        <span>8 phút đọc</span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-0 md:px-12 pb-0">
+      <div class="w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-white shadow-sm border-y border-black/10">
+        <img src="images/blog/cover-detail.jpg" alt="Cover bài viết" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <main class="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <!-- Sidebar -->
+    <aside class="lg:col-span-4 lg:sticky lg:top-28 self-start">
+      <div class="border border-black/10 bg-white/40 p-8">
+        <div class="flex items-center gap-4 pb-6 border-b border-black/10">
+          <div class="w-14 h-14 overflow-hidden bg-white border border-black/10">
+            <img src="images/about/portrait.jpg" alt="Phúc Pham" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="text-sm font-bold tracking-[2px] uppercase">Phúc Pham</div>
+            <div class="text-xs text-gray-500 font-light">Brand & Content Strategist • Writing Mentor</div>
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <div class="text-[10px] uppercase tracking-[3px] font-bold text-gray-500 mb-4">Mục lục</div>
+          <nav class="toc space-y-3 text-sm">
+            <a href="#p1" class="block">1. Vì sao kiến trúc cần tư duy thương hiệu?</a>
+            <a href="#p2" class="block">2. 3 lớp thương hiệu cần có</a>
+            <a href="#p3" class="block">3. Case mini: trước & sau</a>
+            <a href="#p4" class="block">4. Checklist áp dụng trong 7 ngày</a>
+          </nav>
+        </div>
+
+        <div class="pt-8 border-t border-black/10 mt-8">
+          <a href="lien-he.html" class="block w-full text-center bg-black text-white px-8 py-4 uppercase text-[11px] tracking-[4px] font-bold hover:bg-gray-800 transition">
+            Đặt lịch tư vấn
+          </a>
+          <a href="blog.html" class="block w-full text-center border border-black mt-3 px-8 py-4 uppercase text-[11px] tracking-[4px] font-bold hover:bg-black hover:text-white transition">
+            Quay lại Blog
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Article -->
+    <article class="lg:col-span-8 content">
+      <div class="text-lg text-gray-700 font-light mb-10">
+        Bài viết này dành cho các Studio kiến trúc – nội thất muốn xây thương hiệu “đúng cách”: rõ ràng, nhất quán,
+        và có khả năng chuyển đổi thành doanh thu, thay vì chỉ đẹp trên portfolio.
+      </div>
+
+      <div class="space-y-10 text-[16px] text-gray-700 font-light">
+        <section id="p1" class="space-y-5">
+          <h2 class="text-2xl md:text-3xl font-bold text-black">1. Vì sao kiến trúc cần tư duy thương hiệu?</h2>
+          <p>
+            Kiến trúc vốn đã “thẩm mỹ”. Nhưng thẩm mỹ chỉ là điểm bắt đầu.
+            Thương hiệu giúp bạn trả lời 3 câu hỏi mà khách hàng luôn ngầm hỏi: <b>bạn là ai</b>, <b>bạn khác gì</b>, và
+            <b>tại sao tôi nên chọn bạn</b>.
+          </p>
+          <blockquote>
+            “Một studio không cần nhiều khách hàng. Studio cần đúng khách hàng.”
+          </blockquote>
+          <p>
+            Khi thiếu thương hiệu, bạn sẽ rơi vào cuộc chơi so sánh giá và chạy theo trend.
+            Khi có thương hiệu, bạn chủ động về tệp khách, định vị và biên lợi nhuận.
+          </p>
+        </section>
+
+        <section id="p2" class="space-y-5">
+          <h2 class="text-2xl md:text-3xl font-bold text-black">2. 3 lớp thương hiệu cần có</h2>
+          <p>
+            Bạn có thể hình dung thương hiệu như một “ngôi nhà” (đúng ngành của bạn):
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><b>Lớp 1 – Cốt lõi:</b> triết lý thiết kế, giá trị và nguyên tắc làm nghề.</li>
+            <li><b>Lớp 2 – Hệ thống:</b> thông điệp, giọng văn, hình ảnh, portfolio, quy chuẩn trình bày.</li>
+            <li><b>Lớp 3 – Trải nghiệm:</b> quy trình tư vấn, proposal, timeline, chăm sóc, bàn giao.</li>
+          </ul>
+
+          <div class="border-y border-black/10 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-3">
+                <div class="text-[10px] uppercase tracking-[3px] font-bold text-gray-500">Ảnh minh hoạ</div>
+                <div class="aspect-[3/2] overflow-hidden bg-white border border-black/10">
+                  <img src="images/blog/in-post-1.jpg" alt="Ảnh trong bài 1" class="w-full h-full object-cover">
+                </div>
+                <div class="text-xs text-gray-500">Thay ảnh: <b>images/blog/in-post-1.jpg</b></div>
+              </div>
+              <div class="space-y-3">
+                <div class="text-[10px] uppercase tracking-[3px] font-bold text-gray-500">Ảnh minh hoạ</div>
+                <div class="aspect-[3/2] overflow-hidden bg-white border border-black/10">
+                  <img src="images/blog/in-post-2.jpg" alt="Ảnh trong bài 2" class="w-full h-full object-cover">
+                </div>
+                <div class="text-xs text-gray-500">Thay ảnh: <b>images/blog/in-post-2.jpg</b></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="p3" class="space-y-5">
+          <h2 class="text-2xl md:text-3xl font-bold text-black">3. Case mini: trước &amp; sau</h2>
+          <p>
+            <b>Trước:</b> “Chúng tôi làm thiết kế nội thất, có nhiều dự án.” — nghe như mọi studio khác.
+          </p>
+          <p>
+            <b>Sau:</b> “Chúng tôi thiết kế không gian tối giản cho gia chủ bận rộn, ưu tiên công năng – độ bền – dễ thi công,
+            để bạn có một căn nhà đẹp mà không phải ‘sống trong công trình’.” — rõ người, rõ đau, rõ cách làm.
+          </p>
+
+          <div class="border border-black/10 bg-white/40 p-8">
+            <div class="text-[10px] uppercase tracking-[3px] font-bold text-gray-500 mb-4">Mẫu câu bạn có thể dùng ngay</div>
+            <p class="text-gray-800 font-light">
+              “Tôi giúp <b>[đối tượng]</b> đạt được <b>[kết quả]</b> bằng <b>[phương pháp]</b>, với <b>[điểm khác biệt]</b>.”
+            </p>
+          </div>
+        </section>
+
+        <section id="p4" class="space-y-5">
+          <h2 class="text-2xl md:text-3xl font-bold text-black">4. Checklist áp dụng trong 7 ngày</h2>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li>Chốt 1 câu định vị (1 câu thôi).</li>
+            <li>Chọn 10 ảnh portfolio “đúng định vị” (không chọn ảnh đẹp nhất).</li>
+            <li>Viết lại 3 case-study theo cấu trúc: bối cảnh → vấn đề → giải pháp → kết quả.</li>
+            <li>Tạo 1 template proposal (đồng bộ chữ, ảnh, cách trình bày).</li>
+            <li>Chuẩn hoá 1 flow tư vấn (hỏi – lọc – chốt).</li>
+          </ol>
+        </section>
+
+        <div class="border-t border-black/10 pt-10 mt-10">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="text-sm text-gray-500 uppercase tracking-[3px] font-bold">
+              Nếu bạn muốn mình review định vị + nội dung website:
+            </div>
+            <a href="lien-he.html" class="inline-block bg-black text-white px-10 py-4 uppercase text-[11px] tracking-[4px] font-bold hover:bg-gray-800 transition">
+              Gửi yêu cầu
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+    <section class="w-full bg-black text-white py-16 px-10 md:px-24 flex flex-col md:flex-row justify-between items-center reveal shadow-2xl">
+        <h2 class="text-3xl md:text-4xl font-bold uppercase tracking-widest leading-none">BẠN CÓ DỰ ÁN MUỐN LÀM VIỆC CÙNG MÌNH</h2>
+        <a href="#contact" class="mt-10 md:mt-0 bg-white text-black px-12 py-5 font-bold uppercase text-[11px] tracking-[0.4em] hover:bg-red-600 hover:text-white transition-all duration-500">MỜI LÀM VIỆC</a>
+    </section>
+
+    <section id="contact" class="w-full h-[40vh] relative bg-fixed bg-center bg-cover bg-no-repeat overflow-hidden border-t-8 border-[#ED1C24]" style="background-image: url('images/index/contact_bg.jpg');">
+        <div class="absolute inset-0 bg-black/80 flex flex-col justify-center items-center text-white p-10 text-center">
+            <span class="label-sm text-[#ED1C24] block mb-4 tracking-[0.8em] font-black uppercase">HAPPY TO WORK TOGETHER</span>
+            <p class="text-4xl md:text-6xl font-bold text-yellow-500 mb-2 leading-none uppercase tracking-tighter">0931 037 039</p>
+            <p class="text-lg font-bold opacity-80 uppercase tracking-widest">phucpham@gmail.com</p>
+        </div>
+    </section>
+
+
+
+  <footer class="bg-[#1a1a1a] text-white py-24 px-6 md:px-12 text-center mt-10">
+    <h2 class="text-xl font-bold tracking-[8px] uppercase mb-16 italic">CONTACT ME</h2>
+    <div class="flex justify-center space-x-12 mb-20">
+      <a href="lien-he.html" class="contact-icon"><img src="https://img.icons8.com/ios-filled/40/ffffff/zalo.png" width="35"></a>
+      <a href="lien-he.html" class="contact-icon"><img src="https://img.icons8.com/ios-filled/40/ffffff/facebook-new.png" width="35"></a>
+      <a href="mailto:phucpham@gmail.com" class="contact-icon"><img src="https://img.icons8.com/ios-filled/40/ffffff/gmail.png" width="35"></a>
+      <a href="lien-he.html" class="contact-icon"><img src="https://img.icons8.com/ios-filled/40/ffffff/whatsapp.png" width="35"></a>
+    </div>
+    <div class="max-w-2xl mx-auto border-t border-gray-800 pt-12">
+      <p class="text-[11px] uppercase tracking-[4px] text-gray-500 mb-4 font-bold">Brand – Content Strategist, Writing Mentor</p>
+      <p class="text-[10px] text-gray-600 italic opacity-40 uppercase tracking-widest">© 2026 Phúc Pham. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/chatbot.js"></script>
+</body>
+</html>
